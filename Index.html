@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Riddle Booth - Underwater Kingdom</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0066CC;
+            --secondary: #00A8E8;
+            --accent: #FF6B6B;
+            --success: #1FD9B6;
+            --warning: #FFB800;
+            --danger: #FF4757;
+            --dark: #2C3E50;
+            --light: #ECF0F1;
+            --white: #FFFFFF;
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.2);
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0066CC 0%, #00A8E8 50%, #1FD9B6 100%);
+            color: var(--dark);
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Login Screen */
+        .login-screen {
+            flex-direction: column;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .card h1 {
+            font-size: 3em;
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .card > p {
+            text-align: center;
+            font-size: 1.1em;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .animal-icon {
+            font-size: 4em;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 3px solid var(--secondary);
+            border-radius: var(--radius-md);
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--success) 0%, #1FA894 100%);
+            color: var(--white);
+            width: 100%;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-danger {
+            background: #f5f5f5;
+            color: var(--danger);
+            font-weight: 600;
+            padding: 8px 16px;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .btn-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 16px;
+        }
+
+        .players-list {
+            background: #f8f9fa;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin: 20px 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .player-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--white);
+            padding: 12px;
+            border-radius: var(--radius-md);
+            margin-bottom: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .player-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .player-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Language & Chapter Selection */
+        .selection-screen {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card-selection {
+            background: transparent;
+            padding: 20px;
+            max-width: 100%;
+        }
+
+        .card-selection h2 {
+            text-align: center;
+            color: var(--white);
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+
+        .grid-5 {
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        }
+
+        .option-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            border: 3px solid transparent;
+        }
+
+        .option-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .option-card:active {
+            transform: translateY(-4px);
+        }
+
+        .option-card .icon {
+            font-size: 3em;
+            margin-bottom: 12px;
+        }
+
+        .option-card .title {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .option-card .subtitle {
+            font-size: 0.85em;
+            color: #999;
+        }
+
+        /* Gameplay Screen */
+        .game-screen {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .game-header {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .player-info {
+            text-align: center;
+        }
+
+        .player-info .name {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .player-info .chapter {
+            font-size: 0.9em;
+            color: #999;
+        }
+
+        .stat-display {
+            text-align: center;
+        }
+
+        .stat-display .value {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .stat-display .label {
+            font-size: 0.8em;
+            color: #999;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--success));
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.8em;
+            color: #999;
+            text-align: center;
+        }
+
+        .riddle-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pet {
+            font-size: 4em;
+            text-align: center;
+            margin: 20px 0;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .pet.bounce {
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .boss-alert {
+            background: linear-gradient(135deg, #FF4757, #FF6B6B);
+            color: var(--white);
+            padding: 12px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .riddle-text {
+            background: linear-gradient(135deg, rgba(0, 166, 232, 0.1), rgba(31, 217, 182, 0.1));
+            border: 3px solid var(--secondary);
+            border-radius: var(--radius-md);
+            padding: 25px;
+            margin: 20px 0;
+            font-size: 1.3em;
+            font-weight: 600;
+            text-align: center;
+            color: var(--dark);
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 3px solid var(--secondary);
+            border-radius: var(--radius-md);
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:disabled {
+            background: #f5f5f5;
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            padding: 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .feedback.success {
+            background: linear-gradient(135deg, #1FD9B6, #00d4a8);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .feedback.error {
+            background: linear-gradient(135deg, #FF4757, #FF6B6B);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .button-row {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .button-row button {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 1.05em;
+        }
+
+        .hint-box {
+            background: linear-gradient(135deg, #FFE66D, #FFC93C);
+            border: 3px solid var(--warning);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-top: 20px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .hint-box .hint-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hint-box .hint-text {
+            margin: 8px 0;
+        }
+
+        /* Results Screen */
+        .results-screen {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .results-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .results-card h1 {
+            font-size: 2.5em;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .results-card .subtitle {
+            font-size: 1.3em;
+            color: var(--dark);
+            margin-bottom: 30px;
+        }
+
+        .leaderboard {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .leaderboard-entry {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.05), rgba(31, 217, 182, 0.05));
+            border: 2px solid var(--secondary);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .medal {
+            font-size: 2em;
+            min-width: 50px;
+        }
+
+        .entry-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .entry-name {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: var(--dark);
+        }
+
+        .entry-stats {
+            font-size: 0.9em;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .entry-score {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card {
+                padding: 30px 20px;
+            }
+
+            .card h1 {
+                font-size: 2.2em;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid-5 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+
+            .header-row {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            .option-card .icon {
+                font-size: 2.5em;
+            }
+
+            .riddle-text {
+                font-size: 1.1em;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .card h1 {
+                font-size: 1.8em;
+            }
+
+            .card-selection h2 {
+                font-size: 1.8em;
+                margin-bottom: 20px;
+            }
+
+            .grid-5 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .option-card {
+                padding: 16px;
+            }
+
+            .option-card .icon {
+                font-size: 2em;
+            }
+
+            .pet {
+                font-size: 3em;
+                margin: 15px 0;
+            }
+
+            .riddle-text {
+                font-size: 1em;
+                padding: 15px;
+            }
+
+            .stat-display .value {
+                font-size: 1.5em;
+            }
+        }
+
+        /* Utilities */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt {
+            margin-top: 20px;
+        }
+
+        .mb {
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Sound Toggle */
+        .sound-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--white);
+            box-shadow: var(--shadow-lg);
+            border: none;
+            cursor: pointer;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .sound-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .sound-toggle.muted {
+            opacity: 0.6;
+        }
+
+        @media (max-width: 480px) {
+            .sound-toggle {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2em;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+
+        /* Loading Animation */
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0, 102, 204, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- LOGIN SCREEN -->
+        <div class="screen login-screen active" id="loginScreen">
+            <div class="card">
+                <h1>🌊 Riddle Booth</h1>
+                <p>Build Your Underwater Kingdom!</p>
+                <div class="animal-icon">🐬</div>
+
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="playerNameInput" 
+                        placeholder="Enter your name"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" id="addPlayerBtn">Add Player</button>
+                    <button class="btn-icon btn-primary" id="toggleLangBtn" style="min-width: 120px;">
+                        <span id="langFlag">🇬🇧</span> EN/中
+                    </button>
+                </div>
+
+                <div class="players-list" id="playersList"></div>
+
+                <button class="btn-secondary" id="startGameBtn" style="width: 100%; margin-top: 20px;">
+                    Start Game
+                </button>
+            </div>
+        </div>
+
+        <!-- LANGUAGE SELECTION -->
+        <div class="screen selection-screen" id="languageScreen">
+            <div class="card-selection">
+                <h2>Choose Language</h2>
+                <div class="grid grid-2" style="max-width: 400px;">
+                    <div class="option-card" data-action="selectLanguage" data-value="en">
+                        <div class="icon">🇬🇧</div>
+                        <div class="title">English</div>
+                    </div>
+                    <div class="option-card" data-action="selectLanguage" data-value="zh">
+                        <div class="icon">🇨🇳</div>
+                        <div class="title">中文</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER SELECTION -->
+        <div class="screen selection-screen" id="chapterScreen">
+            <div class="card-selection">
+                <h2 id="chapterTitle">Choose Chapter</h2>
+                <div class="grid grid-5" id="chaptersGrid"></div>
+            </div>
+        </div>
+
+        <!-- DIFFICULTY SELECTION -->
+        <div class="screen selection-screen" id="difficultyScreen">
+            <div class="card-selection">
+                <h2 id="difficultyTitle">Select Difficulty</h2>
+                <div class="grid grid-2" style="max-width: 400px;">
+                    <div class="option-card" data-action="selectDifficulty" data-value="easy">
+                        <div class="icon">🟢</div>
+                        <div class="title" id="easyLabel">Easy</div>
+                    </div>
+                    <div class="option-card" data-action="selectDifficulty" data-value="medium">
+                        <div class="icon">🟡</div>
+                        <div class="title" id="mediumLabel">Medium</div>
+                    </div>
+                    <div class="option-card" data-action="selectDifficulty" data-value="hard">
+                        <div class="icon">🔴</div>
+                        <div class="title" id="hardLabel">Hard</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAMEPLAY SCREEN -->
+        <div class="screen game-screen" id="gameScreen">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="header-row">
+                        <div class="player-info">
+                            <div class="name" id="currentPlayerName">Player</div>
+                            <div class="chapter" id="currentChapter">Chapter</div>
+                        </div>
+                        <div style="display: flex; gap: 30px;">
+                            <div class="stat-display">
+                                <div class="value" id="playerCoins">0</div>
+                                <div class="label">🪙 Coins</div>
+                            </div>
+                            <div class="stat-display">
+                                <div class="value" id="playerScore">0</div>
+                                <div class="label">⭐ Points</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">1/5</div>
+                </div>
+
+                <div class="riddle-card">
+                    <div class="pet" id="petCharacter">🐬</div>
+
+                    <div class="boss-alert hidden" id="bossAlert">
+                        🔥 BOSS RIDDLE! 🔥
+                    </div>
+
+                    <div class="riddle-text" id="riddleText">
+                        What am I?
+                    </div>
+
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="answerInput" 
+                            placeholder="Type your answer..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="feedback hidden" id="feedback"></div>
+
+                    <div class="button-row">
+                        <button class="btn-primary" id="submitBtn" style="width: 100%;">Submit Answer</button>
+                        <button class="btn-secondary" id="nextBtn" style="width: 100%; display: none;">Next Riddle</button>
+                        <button id="hintBtn" style="width: 100%; background: linear-gradient(135deg, #FFE66D, #FFC93C); color: #333; font-weight: 700;">
+                            💡 Get Hint
+                        </button>
+                    </div>
+
+                    <div class="hint-box hidden" id="hintBox">
+                        <div class="hint-title" id="hintLabel">Hint:</div>
+                        <div class="hint-text" id="hintText1"></div>
+                        <div class="hint-text" id="hintText2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS SCREEN -->
+        <div class="screen results-screen" id="resultsScreen">
+            <div class="results-card">
+                <h1 id="resultsTitle">Game Over</h1>
+                <div class="subtitle">🎉 Congratulations!</div>
+
+                <div class="leaderboard" id="leaderboard"></div>
+
+                <button class="btn-secondary" id="playAgainBtn" style="width: 100%; margin-top: 20px;">
+                    Play Again
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sound Toggle Button -->
+    <button class="sound-toggle" id="soundToggle">🔊</button>
+
+    <script>
+        // ============================================
+        // CONFIGURATION & DATA
+        // ============================================
+
+        const CHAPTERS = [
+            { name: { en: 'Coral Garden', zh: '珊瑚花园' }, emoji: '🪸' },
+            { name: { en: 'Kelp Forest', zh: '海草森林' }, emoji: '🌿' },
+            { name: { en: 'Shipwreck', zh: '沉船' }, emoji: '⚓' },
+            { name: { en: 'Dark Trench', zh: '深海沟壑' }, emoji: '🌑' },
+            { name: { en: 'Lost City', zh: '失落之城' }, emoji: '🏛️' },
+            { name: { en: 'Volcanic Vents', zh: '火山喷口' }, emoji: '🌋' },
+            { name: { en: 'Pearl Caverns', zh: '珍珠洞穴' }, emoji: '💎' },
+            { name: { en: 'Bioluminescent Abyss', zh: '生物发光深渊' }, emoji: '✨' },
+            { name: { en: 'Coral Palace', zh: '珊瑚宫殿' }, emoji: '👑' },
+            { name: { en: 'Ancient Archive', zh: '古代档案库' }, emoji: '📚' },
+        ];
+
+        const ANIMALS = [
+            { name: 'Dolphin', emoji: '🐬' },
+            { name: 'Clownfish', emoji: '🐠' },
+            { name: 'Starfish', emoji: '⭐' },
+            { name: 'Shark', emoji: '🦈' },
+            { name: 'Octopus', emoji: '🐙' },
+            { name: 'Turtle', emoji: '🐢' },
+            { name: 'Seahorse', emoji: '🐴' },
+            { name: 'Pufferfish', emoji: '🐡' },
+            { name: 'Whale', emoji: '🐋' },
+        ];
+
+        const RIDDLES = {
+            en: {
+                easy: [
+                    { q: "I have a face but no eyes. What am I?", a: "clock", hints: ["It tells time", "It's on your wall"], boss: false },
+                    { q: "I'm light as a feather, yet the strongest person can't hold me. What am I?", a: "breath", hints: ["You do it all day", "You need it to live"], boss: false },
+                    { q: "I have cities but no houses. What am I?", a: "map", hints: ["You look at me to find places", "I show roads"], boss: false },
+                    { q: "What has hands but cannot clap?", a: "clock", hints: ["It moves around", "You read time from it"], boss: false },
+                    { q: "I'm tall when young and short when old. What am I?", a: "candle", hints: ["I melt", "I give light"], boss: false },
+                    { q: "I speak without a mouth and hear without ears. What am I?", a: "echo", hints: ["I repeat what you say", "I'm in caves"], boss: true },
+                ],
+                medium: [
+                    { q: "The more you take, the more you leave behind. What am I?", a: "footsteps", hints: ["You make them when you walk", "They're on the ground"], boss: false },
+                    { q: "I have a head and a tail but no body. What am I?", a: "coin", hints: ["You flip me", "I have money value"], boss: false },
+                    { q: "What can travel around the world while staying in a corner?", a: "stamp", hints: ["You put me on letters", "I'm small"], boss: false },
+                    { q: "What has a neck but no head?", a: "bottle", hints: ["You drink from me", "I hold liquid"], boss: false },
+                    { q: "What disappears as soon as you say its name?", a: "silence", hints: ["It's the absence of sound", "Talking breaks it"], boss: true },
+                ],
+                hard: [
+                    { q: "I am always coming but never arrive. What am I?", a: "tomorrow", hints: ["It's a time concept", "It never comes"], boss: false },
+                    { q: "What gets wetter while drying?", a: "towel", hints: ["You use it after bathing", "It absorbs water"], boss: false },
+                    { q: "What question can you never answer yes to?", a: "are you asleep", hints: ["You can't answer if you're doing it", "It's about consciousness"], boss: false },
+                    { q: "The more you have of me, the less you see. What am I?", a: "darkness", hints: ["The opposite of light", "Night has lots of this"], boss: true },
+                ]
+            },
+            zh: {
+                easy: [
+                    { q: "我有脸但没有眼睛。我是什么?", a: "时钟", hints: ["我告诉你时间", "我在墙上"], boss: false },
+                    { q: "我像羽毛一样轻，但最强的人也拿不住。我是什么?", a: "呼吸", hints: ["你一整天都在做", "你需要我活着"], boss: false },
+                    { q: "我有城市但没有房子。我是什么?", a: "地图", hints: ["你看我找地方", "我显示道路"], boss: false },
+                    { q: "什么有手但不能拍掌?", a: "时钟", hints: ["它在动", "你从它读时间"], boss: false },
+                    { q: "我年轻时很高，年老时很矮。我是什么?", a: "蜡烛", hints: ["我会融化", "我发光"], boss: false },
+                    { q: "我不用嘴说话，不用耳朵听。我是什么?", a: "回声", hints: ["我重复你说的话", "我在山洞里"], boss: true },
+                ],
+                medium: [
+                    { q: "你拿得越多，留下的就越多。我是什么?", a: "脚步", hints: ["你走路时留下", "在地上"], boss: false },
+                    { q: "我有头有尾但没有身体。我是什么?", a: "硬币", hints: ["你可以翻我", "我有金钱价值"], boss: false },
+                    { q: "什么可以环游世界却停留在角落里?", a: "邮票", hints: ["你把我贴在信上", "我小而方形"], boss: false },
+                    { q: "什么有脖子但没有头?", a: "瓶子", hints: ["你用我喝水", "我装液体"], boss: false },
+                    { q: "当你说出它的名字时，它就消失了。我是什么?", a: "寂静", hints: ["这是声音的缺失", "说话会打破它"], boss: true },
+                ],
+                hard: [
+                    { q: "我总是来临但永不到达。我是什么?", a: "明天", hints: ["这是时间概念", "当它来临时"], boss: false },
+                    { q: "什么一边干一边湿?", a: "毛巾", hints: ["你洗澡后用我", "我吸收水"], boss: false },
+                    { q: "什么问题你永远不能回答'是'?", a: "你睡着了吗", hints: ["你做不到就不能回答", "这是关于意识"], boss: false },
+                    { q: "你拥有得越多，看到得越少。我是什么?", a: "黑暗", hints: ["与光相反", "夜晚有很多这个"], boss: true },
+                ]
+            }
+        };
+
+        const STRINGS = {
+            en: {
+                chooseLanguage: 'Choose Language',
+                chooseChapter: 'Choose Chapter',
+                selectDifficulty: 'Select Difficulty',
+                easy: 'Easy',
+                medium: 'Medium',
+                hard: 'Hard',
+                addPlayer: 'Add Player',
+                startGame: 'Start Game',
+                gameOver: 'Game Over',
+                congratulations: '🎉 Congratulations!',
+                playAgain: 'Play Again',
+                playerCoins: '🪙 Coins',
+                playerPoints: '⭐ Points',
+                hint: '💡 Get Hint',
+                submitAnswer: 'Submit Answer',
+                nextRiddle: 'Next Riddle',
+                nextPlayer: 'Next Player',
+                seeResults: 'See Results',
+                correct: '✓ Correct! Well done!',
+                wrong: '✗ Wrong! The answer is: ',
+                boss: '✓ Boss Defeated! Amazing!',
+                bossAlert: '🔥 BOSS RIDDLE! 🔥',
+                hint1: 'Hint: ',
+            },
+            zh: {
+                chooseLanguage: '选择语言',
+                chooseChapter: '选择章节',
+                selectDifficulty: '选择难度',
+                easy: '简单',
+                medium: '中等',
+                hard: '困难',
+                addPlayer: '添加玩家',
+                startGame: '开始游戏',
+                gameOver: '游戏结束',
+                congratulations: '🎉 恭喜！',
+                playAgain: '再玩一次',
+                playerCoins: '🪙 硬币',
+                playerPoints: '⭐ 积分',
+                hint: '💡 获取提示',
+                submitAnswer: '提交答案',
+                nextRiddle: '下一个谜题',
+                nextPlayer: '下一个玩家',
+                seeResults: '查看结果',
+                correct: '✓ 答对了！太棒了！',
+                wrong: '✗ 答错了。答案是：',
+                boss: '✓ 击败了Boss！太棒了！',
+                bossAlert: '🔥 BOSS谜题！🔥',
+                hint1: '提示：',
+            }
+        };
+
+        // ============================================
+        // GAME STATE
+        // ============================================
+
+        const gameState = {
+            language: 'en',
+            soundEnabled: true,
+            players: [],
+            currentPlayerIdx: 0,
+            selectedChapter: 0,
+            selectedDifficulty: null,
+            currentRiddleIdx: 0,
+            riddleAnswered: false,
+            hintShown: false,
+            audioContext: null,
+        };
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+
+        function $(selector) {
+            return document.querySelector(selector);
+        }
+
+        function $$(selector) {
+            return document.querySelectorAll(selector);
+        }
+
+        function t(key) {
+            return STRINGS[gameState.language][key] || key;
+        }
+
+        function showScreen(screenId) {
+            $$('.screen').forEach(s => s.classList.remove('active'));
+            $(`#${screenId}`).classList.add('active');
+        }
+
+        function playSound(type) {
+            if (!gameState.soundEnabled) return;
+            try {
+                const ctx = gameState.audioContext || (gameState.audioContext = new (window.AudioContext || window.webkitAudioContext)());
+                const now = ctx.currentTime;
+
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'correct') {
+                    osc.frequency.value = 800;
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                } else if (type === 'wrong') {
+                    osc.frequency.value = 300;
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } else if (type === 'boss') {
+                    osc.frequency.setValueAtTime(600, now);
+                    osc.frequency.exponentialRampToValueAtTime(1200, now + 0.2);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                }
+            } catch (e) {
+                console.log('Sound unavailable');
+            }
+        }
+
+        function speak(text) {
+            if (!gameState.soundEnabled) return;
+            try {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = gameState.language === 'zh' ? 'zh-CN' : 'en-US';
+                utterance.rate = 0.85;
+                speechSynthesis.speak(utterance);
+            } catch (e) {
+                console.log('Speech unavailable');
+            }
+        }
+
+        // ============================================
+        // SCREEN RENDERING
+        // ============================================
+
+        function renderPlayersList() {
+            const list = $('#playersList');
+            list.innerHTML = gameState.players
+                .map((p, idx) => `
+                    <div class="player-item">
+                        <span class="player-name">${p.name} ${p.animal.emoji}</span>
+                        <button class="btn-danger" onclick="removePlayer(${idx})">✕</button>
+                    </div>
+                `)
+                .join('');
+        }
+
+        function renderChapters() {
+            const grid = $('#chaptersGrid');
+            grid.innerHTML = CHAPTERS
+                .map((ch, idx) => `
+                    <div class="option-card" onclick="selectChapter(${idx})">
+                        <div class="icon">${ch.emoji}</div>
+                        <div class="title">${ch.name[gameState.language]}</div>
+                        <div class="subtitle">Ch ${idx + 1}</div>
+                    </div>
+                `)
+                .join('');
+        }
+
+        function renderGameScreen() {
+            const player = gameState.players[gameState.currentPlayerIdx];
+            const chapter = CHAPTERS[gameState.selectedChapter];
+            const difficulty = gameState.selectedDifficulty;
+            const riddles = getRiddlesForChapter();
+            const currentRiddle = riddles[gameState.currentRiddleIdx];
+
+            $('#currentPlayerName').textContent = player.name;
+            $('#currentChapter').textContent = `${chapter.emoji} ${chapter.name[gameState.language]}`;
+            $('#playerCoins').textContent = player.coins;
+            $('#playerScore').textContent = player.score;
+            $('#petCharacter').textContent = player.animal.emoji;
+
+            const progress = ((gameState.currentRiddleIdx + 1) / riddles.length) * 100;
+            $('#progressFill').style.width = progress + '%';
+            $('#progressText').textContent = `${gameState.currentRiddleIdx + 1}/${riddles.length}`;
+
+            $('#riddleText').textContent = currentRiddle.q;
+
+            if (currentRiddle.boss) {
+                $('#bossAlert').classList.remove('hidden');
+            } else {
+                $('#bossAlert').classList.add('hidden');
+            }
+
+            gameState.riddleAnswered = false;
+            gameState.hintShown = false;
+            $('#answerInput').disabled = false;
+            $('#answerInput').value = '';
+            $('#feedback').classList.add('hidden');
+            $('#feedback').className = 'feedback hidden';
+            $('#hintBox').classList.add('hidden');
+            $('#submitBtn').style.display = 'block';
+            $('#nextBtn').style.display = 'none';
+            $('#hintBtn').style.display = 'block';
+            $('#answerInput').focus();
+        }
+
+        function renderResults() {
+            const sortedPlayers = [...gameState.players].sort((a, b) => b.score - a.score);
+            const medals = ['🥇', '🥈', '🥉'];
+
+            $('#resultsTitle').textContent = t('gameOver');
+            const leaderboard = $('#leaderboard');
+            leaderboard.innerHTML = sortedPlayers
+                .map((p, idx) => `
+                    <div class="leaderboard-entry">
+                        <div class="medal">${medals[idx] || '🏅'}</div>
+                        <div class="entry-info">
+                            <div class="entry-name">${p.name} ${p.animal.emoji}</div>
+                            <div class="entry-stats">
+                                🪙 ${p.coins} • ✓ ${p.correctAnswers} • ⭐ ${p.wisdomPoints}
+                            </div>
+                        </div>
+                        <div class="entry-score">${p.score}</div>
+                    </div>
+                `)
+                .join('');
+        }
+
+        // ============================================
+        // GAME LOGIC
+        // ============================================
+
+        function getRiddlesForChapter() {
+            const allRiddles = [...RIDDLES[gameState.language][gameState.selectedDifficulty]];
+            const riddlesPerChapter = 5 + gameState.selectedChapter;
+            return allRiddles.slice(0, Math.min(riddlesPerChapter, allRiddles.length));
+        }
+
+        function addPlayer() {
+            const name = $('#playerNameInput').value.trim();
+            if (!name) return;
+
+            gameState.players.push({
+                name: name,
+                animal: ANIMALS[Math.floor(Math.random() * 3)],
+                score: 0,
+                coins: 0,
+                wisdomPoints: 0,
+                correctAnswers: 0,
+            });
+
+            $('#playerNameInput').value = '';
+            renderPlayersList();
+            playSound('correct');
+        }
+
+        function removePlayer(idx) {
+            gameState.players.splice(idx, 1);
+            renderPlayersList();
+        }
+
+        function selectLanguage(lang) {
+            gameState.language = lang;
+            playSound('correct');
+            $('#chapterTitle').textContent = t('chooseChapter');
+            $('#difficultyTitle').textContent = t('selectDifficulty');
+            $('#easyLabel').textContent = t('easy');
+            $('#mediumLabel').textContent = t('medium');
+            $('#hardLabel').textContent = t('hard');
+            renderChapters();
+            showScreen('chapterScreen');
+        }
+
+        function selectChapter(idx) {
+            gameState.selectedChapter = idx;
+            playSound('correct');
+            showScreen('difficultyScreen');
+        }
+
+        function selectDifficulty(diff) {
+            gameState.selectedDifficulty = diff;
+            gameState.currentRiddleIdx = 0;
+            playSound('correct');
+            renderGameScreen();
+            showScreen('gameScreen');
+        }
+
+        function checkAnswer() {
+            const riddles = getRiddlesForChapter();
+            const currentRiddle = riddles[gameState.currentRiddleIdx];
+            const userAnswer = $('#answerInput').value.toLowerCase().trim();
+            const correctAnswer = currentRiddle.a.toLowerCase().trim();
+            const isBossRiddle = currentRiddle.boss;
+            const isMysteryRiddle = Math.random() < 0.15;
+
+            if (userAnswer === correctAnswer) {
+                playSound(isBossRiddle ? 'boss' : 'correct');
+                
+                const player = gameState.players[gameState.currentPlayerIdx];
+                const points = gameState.selectedDifficulty === 'easy' ? 10 : gameState.selectedDifficulty === 'medium' ? 20 : 30;
+                const earnedCoins = isBossRiddle ? points * 5 : points;
+
+                player.score += points;
+                player.coins += earnedCoins;
+                player.correctAnswers += 1;
+
+                if (player.correctAnswers % 5 === 0) {
+                    player.wisdomPoints += 1;
+                }
+
+                if (isMysteryRiddle) {
+                    player.coins += 35;
+                }
+
+                // Pet animation
+                const pet = $('#petCharacter');
+                pet.classList.add('bounce');
+                setTimeout(() => pet.classList.remove('bounce'), 600);
+
+                speak(gameState.language === 'zh' ? '太棒了！' : 'Correct!');
+
+                const feedback = $('#feedback');
+                feedback.textContent = isBossRiddle ? t('boss') : t('correct');
+                feedback.className = 'feedback success';
+                feedback.classList.remove('hidden');
+            } else {
+                playSound('wrong');
+                speak(gameState.language === 'zh' ? '不对' : 'Wrong');
+
+                const feedback = $('#feedback');
+                feedback.textContent = t('wrong') + currentRiddle.a;
+                feedback.className = 'feedback error';
+                feedback.classList.remove('hidden');
+            }
+
+            gameState.riddleAnswered = true;
+            $('#answerInput').disabled = true;
+            $('#submitBtn').style.display = 'none';
+            $('#nextBtn').style.display = 'block';
+            $('#hintBtn').style.display = 'none';
+
+            renderGameScreen();
+            renderResults(); // Update leaderboard preview
+        }
+
+        function nextRiddle() {
+            playSound('correct');
+            const riddles = getRiddlesForChapter();
+
+            if (gameState.currentRiddleIdx < riddles.length - 1) {
+                gameState.currentRiddleIdx += 1;
+                renderGameScreen();
+            } else if (gameState.currentPlayerIdx < gameState.players.length - 1) {
+                gameState.currentPlayerIdx += 1;
+                gameState.currentRiddleIdx = 0;
+                renderGameScreen();
+            } else {
+                showScreen('resultsScreen');
+            }
+        }
+
+        function showHint() {
+            if (gameState.hintShown) return;
+            gameState.hintShown = true;
+
+            const riddles = getRiddlesForChapter();
+            const currentRiddle = riddles[gameState.currentRiddleIdx];
+            
+            $('#hintText1').textContent = currentRiddle.hints[0];
+            $('#hintText2').textContent = currentRiddle.hints[1] || '';
+            $('#hintBox').classList.remove('hidden');
+            playSound('correct');
+        }
+
+        function restartGame() {
+            gameState.players = [];
+            gameState.currentPlayerIdx = 0;
+            gameState.selectedChapter = 0;
+            gameState.selectedDifficulty = null;
+            gameState.currentRiddleIdx = 0;
+            $('#playerNameInput').value = '';
+            renderPlayersList();
+            showScreen('loginScreen');
+            playSound('correct');
+        }
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+
+        // Login screen
+        $('#addPlayerBtn').addEventListener('click', addPlayer);
+        $('#playerNameInput').addEventListener('keypress', e => {
+            if (e.key === 'Enter') addPlayer();
+        });
+
+        $('#startGameBtn').addEventListener('click', () => {
+            if (gameState.players.length > 0) {
+                playSound('correct');
+                showScreen('languageScreen');
+            }
+        });
+
+        $('#toggleLangBtn').addEventListener('click', () => {
+            gameState.language = gameState.language === 'en' ? 'zh' : 'en';
+            $('#langFlag').textContent = gameState.language === 'en' ? '🇬🇧' : '🇨🇳';
+            renderPlayersList();
+        });
+
+        // Language selection
+        $$('[data-action="selectLanguage"]').forEach(btn => {
+            btn.addEventListener('click', () => selectLanguage(btn.dataset.value));
+        });
+
+        // Difficulty selection
+        $$('[data-action="selectDifficulty"]').forEach(btn => {
+            btn.addEventListener('click', () => selectDifficulty(btn.dataset.value));
+        });
+
+        // Game screen
+        $('#submitBtn').addEventListener('click', checkAnswer);
+        $('#answerInput').addEventListener('keypress', e => {
+            if (e.key === 'Enter' && !gameState.riddleAnswered) checkAnswer();
+        });
+
+        $('#nextBtn').addEventListener('click', nextRiddle);
+        $('#hintBtn').addEventListener('click', showHint);
+
+        // Results screen
+        $('#playAgainBtn').addEventListener('click', restartGame);
+
+        // Sound toggle
+        $('#soundToggle').addEventListener('click', () => {
+            gameState.soundEnabled = !gameState.soundEnabled;
+            const btn = $('#soundToggle');
+            btn.textContent = gameState.soundEnabled ? '🔊' : '🔇';
+            btn.classList.toggle('muted');
+        });
+
+        // Initialize
+        renderPlayersList();
+        renderChapters();
+    </script>
+</body>
+</html>
